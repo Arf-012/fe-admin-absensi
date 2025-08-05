@@ -12,3 +12,26 @@ export interface loginResponse {
   };
   token: string;
 }
+
+export interface User {
+  id: number;
+  user_id: string;
+  no_induk: string;
+  name: string;
+  email: string;
+  no_telpon: string | null;
+  role: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Attendance {
+  user_id: string;
+  tanggal: string;
+  jam_masuk: string | null;
+  jam_pulang: string | null;
+  keterangan_masuk: string;
+  keterangan_pulang: string;
+  keterangan: string | null;
+  user: User;
+}

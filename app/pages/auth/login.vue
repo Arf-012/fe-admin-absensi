@@ -1,49 +1,55 @@
 <template>
-  <div class="min-h-screen bg-gray-100 flex flex-col">
-    <Header />
-    <div class="flex-grow flex items-center justify-center px-4 py-12">
-      <div class="max-w-md w-full bg-white rounded-lg shadow-md p-8">
-        <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Login</h2>
-        <form @submit.prevent="handleLogin">
-          <div class="mb-4">
-            <label
-              for="no_induk"
-              class="block text-gray-700 text-sm font-medium mb-2"
-              >NIG</label
-            >
-            <input
-              type="text"
-              id="no_induk"
-              v-model="state.no_induk"
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="Masukkan no_induk"
-              required
-            />
-          </div>
-          <div class="mb-6">
-            <label
-              for="password"
-              class="block text-gray-700 text-sm font-medium mb-2"
-              >Password</label
-            >
-            <input
-              type="password"
-              id="password"
-              v-model="state.password"
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="Masukkan password"
-              required
-            />
-          </div>
-          <button
-            type="submit"
-            class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-          >
-            Masuk
-          </button>
-        </form>
-      </div>
+  <div class="flex justify-center items-center h-screen px-6 ">
+    
+    <div
+      class="absolute top-30 sm:top-36 text-7xl font-extrabold text-secondary-dark opacity-10 select-none pointer-events-none  z-0"
+    >
+      ABSENSI
     </div>
+    <form
+      action=""
+      class="glass-card flex flex-col gap-6  rounded-xl w-full max-w-md p-8 shadow-2xl z-10"
+      @submit.prevent="handleLogin"
+    >
+      <div class="flex flex-col items-center gap-2 text-center">
+        <img src="../../assets/images/LogoPenus.webp" alt="Logo" class="w-14" />
+        <h1 class="font-sans font-bold text-3xl text-primary-dark text-shadow-sm">LOGIN</h1>
+        <p class="text-primary-dark font-sans text-md text-shadow-sm">
+          Masukkan kredensial untuk masuk ke akun Anda
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2 text-primary-dark">
+        <label for="noInduk" class="text-sm font-medium">No Induk</label>
+        <input
+          class="bg-primary-light rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-primary-dark text-black"
+          type="text"
+          id="noInduk"
+          name="noInduk"
+          v-model="state.no_induk"
+          required
+        />
+      </div>
+
+      <div class="flex flex-col gap-2 text-primary-dark">
+        <label for="password" class="text-sm font-medium">Kata Sandi</label>
+        <input
+          class="bg-primary-light rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-primary-dark text-black"
+          type="password"
+          id="password"
+          name="password"
+          v-model="state.password"
+          required
+        />
+      </div>
+
+      <button
+        class="hover:bg-primary-dark hover:text-primary-light font-mono text-primary-dark font-bold border-2 border-primary-dark rounded-lg py-3 px-6 text-lg w-full transition-all hover:shadow-none hover:translate-y-[3px]"
+        type="submit"
+      >
+        Masuk
+      </button>
+    </form>
   </div>
 </template>
 
@@ -63,39 +69,4 @@ const handleLogin = async () => {
     console.error('login gagal', error)
   }
 }
-
-
-// const no_induk = ref('')
-// const password = ref('')
-// const config = useRuntimeConfig()
-// const apiUrl = 'https://api-absensi.synchronizeteams.my.id/api'
-
-// console.log('API URL:', config.public.apiUrl);
-
-// const handleLogin = async () => {
-//   try {
-//     const response = await fetch(`${apiUrl}/auth/login`, {
-//       method: 'POST',
-//       headers: {
-//         'Content-Type': 'application/json'
-//       },
-//       body: JSON.stringify({
-//         no_induk: no_induk.value,
-//         password: password.value
-//       })
-//     })
-
-//     const data = await response.json()
-
-//     if (response.ok) {
-//       localStorage.setItem('auth_token', data.token)
-//       navigateTo('/admin')
-//     } else {
-//       console.error('Login gagal:', data.message)
-//     }
-//   } catch (error) {
-//     console.error('Error:', error)
-//   }
-//  }
- 
 </script>

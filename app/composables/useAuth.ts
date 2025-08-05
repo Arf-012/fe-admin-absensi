@@ -3,7 +3,7 @@ import { UseStorage } from "./useStorage"
 
 export const UseAuth = () => {
    const { setToken } = UseStorage();
-  const apiUrl = "https://api-absensi.synchronizeteams.my.id/api";
+  const apiUrl = "http://127.0.0.1:8000/api";
 
   const Login = async (data: any) => {
     try {
@@ -26,5 +26,15 @@ export const UseAuth = () => {
     }
   };
 
-  return { Login };
+
+  const Logout = async () => {
+    try {
+      setToken("")
+      return navigateTo("auth/login")
+    } catch (error) {
+      
+    }
+  }
+
+  return { Login, Logout };
 };
