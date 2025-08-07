@@ -16,5 +16,5 @@
 } */
 
 .glass-card {
-  @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-xl hover:shadow-2xl transition-all duration-300;
+  @apply bg-gray-400/20 backdrop-blur-md border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300;
 }

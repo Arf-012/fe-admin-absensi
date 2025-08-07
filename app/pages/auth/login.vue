@@ -12,7 +12,7 @@
       @submit.prevent="handleLogin"
     >
       <div class="flex flex-col items-center gap-2 text-center">
-        <img src="../../assets/images/LogoPenus.webp" alt="Logo" class="w-14" />
+        <img src="../../assets/images/logo.webp" alt="Logo" class="w-14" />
         <h1 class="font-sans font-bold text-3xl text-primary-dark text-shadow-sm">LOGIN</h1>
         <p class="text-primary-dark font-sans text-md text-shadow-sm">
           Masukkan kredensial untuk masuk ke akun Anda

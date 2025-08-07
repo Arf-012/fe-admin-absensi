@@ -1,8 +1,8 @@
 <template>
-  <div class="bg-white rounded-lg shadow-sm border overflow-hidden">
+  <div class="glass-card  rounded-lg shadow-sm border overflow-hidden">
     <div class="overflow-x-auto">
       <table class="w-full">
-        <thead class="bg-gray-50">
+        <thead class="bg-gray-300">
           <tr>
             <th
               class="px-4 py-3 text-center text-xs font-semibold text-gray-900 uppercase tracking-wider"

@@ -5,10 +5,16 @@
       v-model:tanggal="tanggal"
       v-model:search="searchQuery"
     />
-    <AttedanceTable 
+    <AttedanceTable v-if="attendance.length > 0" 
       :data="attendance"
       :search="searchQuery"
     />
+    <div v-else class="glass-card rounded-2xl p-5">
+      <div class="text-center text-primary-dark text-5xl">
+        <Icon name="lucide-calendar"/>
+        <p class="text-gray-500 text-lg font-medium">Tidak ada data absensi untuk tanggal ini.</p>
+      </div>
+    </div>
   </div>
 </template>
 

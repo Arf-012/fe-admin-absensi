@@ -19,6 +19,7 @@ export const useAttendance = () => {
 
       attendance.value = res;
     } catch (error) {
+      attendance.value = []
       console.error("Error fetching attendance:", error);
     }
   };
