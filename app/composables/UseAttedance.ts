@@ -9,7 +9,7 @@ export const useAttendance = () => {
   const fetchAttendance = async (tanggal: string) => {
     const token = await getToken()
     try {
-      const res = await $fetch<Attendance[]>(`${apiUrl}/api/absen/cek/${tanggal}`, {
+      const res = await $fetch<Attendance[]>(`${apiUrl}/absen/cek/${tanggal}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",

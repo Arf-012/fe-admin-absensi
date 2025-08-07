@@ -3,7 +3,7 @@ import { UseStorage } from "./useStorage"
 
 export const UseAuth = () => {
    const { setToken } = UseStorage();
-  const apiUrl = "http://127.0.0.1:8000/api";
+  const apiUrl = useRuntimeConfig().public.apiBase;
 
   const Login = async (data: any) => {
     try {
