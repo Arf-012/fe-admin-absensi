@@ -85,7 +85,16 @@
             <td
               class="px-4 py-4 whitespace-nowrap text-sm text-gray-600 text-center"
             >
-              {{ item.keterangan_masuk }}
+              <span class="p-3 rounded-2xl"
+                :class="{
+                  'bg-green-600 font-semibold text-white':
+                    item.keterangan_masuk === 'hadir',
+                  'bg-primary-red font-semibold': item.keterangan_masuk === 'alpha',
+                  'bg-yellow-300 font-semibold': item.keterangan_masuk === 'izin',
+                }"
+              >
+                {{ item.keterangan_masuk }}
+              </span>
             </td>
             <td
               class="px-4 py-4 whitespace-nowrap text-sm text-gray-600 text-center"
@@ -100,24 +109,22 @@
 </template>
 
 <script lang="ts" setup>
-// const { attendance } = useAttendance()
 import type { Attendance } from "~/types/main.type";
 
 const props = defineProps<{
   data: Attendance[];
-  search: String
+  search: String;
 }>();
-
 
 const filteredData = computed(() => {
   if (!props.data) return props.data;
-  const keyword = props.search.toLowerCase()
-  return props.data.filter((item) => 
-    item.user.name.toLowerCase().includes(keyword) || item.user.no_induk.toLowerCase().includes(keyword)
-)
-})
+  const keyword = props.search.toLowerCase();
+  return props.data.filter(
+    (item) =>
+      item.user.name.toLowerCase().includes(keyword) ||
+      item.user.no_induk.toLowerCase().includes(keyword)
+  );
+});
 </script>
-
-
 
 <style></style>
