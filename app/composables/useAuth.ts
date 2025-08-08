@@ -32,7 +32,7 @@ export const UseAuth = () => {
       setToken("")
       return navigateTo("auth/login")
     } catch (error) {
-      
+      console.error("Error during Logout")
     }
   }
 

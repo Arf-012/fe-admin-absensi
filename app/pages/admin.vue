@@ -1,34 +1,74 @@
 <template>
-  <div class="min-h-screen bg-gray-50 flex flex-col gap-3 p-5">
+  <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 ">
     <HeaderPanel />
-    <SearchFilter 
-      v-model:tanggal="tanggal"
-      v-model:search="searchQuery"
-    />
-    <AttedanceTable v-if="attendance.length > 0" 
-      :data="attendance"
-      :search="searchQuery"
-    />
-    <div v-else class="glass-card rounded-2xl p-5">
-      <div class="text-center text-primary-dark text-5xl">
-        <Icon name="lucide-calendar"/>
-        <p class="text-gray-500 text-lg font-medium">Tidak ada data absensi untuk tanggal ini.</p>
+    <div class="flex flex-col gap-3 p-5">
+      <SearchFilter v-model:tanggal="tanggal" v-model:search="searchQuery" />
+      <div class="flex justify-between items-center gap-2 w-full">
+        <InfoCard
+          text="Total Pegawai"
+          :data="attendance.length.toString()"
+          logo="lucide-users"
+          bg-color="bg-purple-400"
+        />
+        <InfoCard
+          text="Pegawai Hadir"
+          :data="
+            attendance
+              .filter((item) => item.keterangan_masuk === 'hadir')
+              .length.toString()
+          "
+          logo="lucide-user-check"
+          bg-color="bg-green-400"
+        />
+        <InfoCard
+          text="Pegawai Izin"
+          :data="
+            attendance
+              .filter((item) => item.keterangan_masuk === 'izin')
+              .length.toString()
+          "
+          logo="lucide-user-plus"
+          bg-color="bg-yellow-400"
+        />
+        <InfoCard
+          text="Pegawai Alpha"
+          :data="
+            attendance
+              .filter((item) => item.keterangan_masuk === 'alpha')
+              .length.toString()
+          "
+          logo="lucide-user-x"
+          bg-color="bg-red-400"
+        />
       </div>
+      <AttedanceTable
+        v-if="attendance.length > 0"
+        :data="attendance"
+        :search="searchQuery"
+      />
+      <div v-else class=" rounded-2xl p-5">
+        <div class="text-center text-primary-dark text-5xl">
+          <Icon name="lucide-calendar" />
+          <p class="text-gray-500 text-lg font-medium">
+            Tidak ada data absensi untuk tanggal ini.
+          </p>
+        </div>
+      </div>
+      <Footer/>
+
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from 'vue';
+import { ref, onMounted, nextTick } from "vue";
 
 const { attendance, fetchAttendance } = useAttendance();
 
 const tanggal = ref(new Date().toISOString().substring(0, 10));
-const searchQuery = ref('');
-
+const searchQuery = ref("");
 
 const isLoading = ref(false);
-
 
 onMounted(async () => {
   await nextTick();
@@ -36,7 +76,7 @@ onMounted(async () => {
 });
 
 watch(tanggal, (newTanggal) => {
-  fetchAttendance(newTanggal)
-  console.log('Tanggal updated:', newTanggal);
-})
+  fetchAttendance(newTanggal);
+  console.log("Tanggal updated:", newTanggal);
+});
 </script>

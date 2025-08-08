@@ -1,72 +1,133 @@
 <template>
-  <div class="flex justify-center items-center h-screen px-6 ">
-    
-    <div
-      class="absolute top-30 sm:top-36 text-7xl font-extrabold text-secondary-dark opacity-10 select-none pointer-events-none  z-0"
-    >
-      ABSENSI
+  <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 flex flex-col">
+    <div class="flex-grow flex items-center justify-center px-4 py-12">
+      <div class="max-w-md w-full">
+        <div class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+          
+          <!-- Header -->
+          <div class="bg-secondary-dark p-8 text-center">
+            <img src="../../assets/images/logo.webp" alt="Logo" class="w-14 mx-auto mb-3" />
+            <h1 class="text-2xl font-bold text-white mb-2">LOGIN</h1>
+            <p class="text-blue-100 text-sm">
+              Masukkan kredensial untuk masuk ke akun Anda
+            </p>
+          </div>
+
+          <!-- Form -->
+          <div class="p-8">
+            <form @submit.prevent="handleLogin" class="space-y-6">
+              
+              <!-- No Induk -->
+              <div class="space-y-2">
+                <label for="no_induk" class="block text-gray-700 text-sm font-semibold">
+                  Nomor Induk
+                </label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <Icon name="lucide:user" class="h-5 w-5 text-gray-400" />
+                  </div>
+                  <input
+                    type="text"
+                    id="no_induk"
+                    v-model="state.no_induk"
+                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl 
+                           focus:outline-none focus:ring-2 focus:ring-primary-dark
+                           focus:border-transparent transition-all duration-200 bg-gray-50 hover:bg-white"
+                    placeholder="Masukkan Nomor Induk"
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- Password -->
+              <div class="space-y-2">
+                <label for="password" class="block text-gray-700 text-sm font-semibold">
+                  Kata Sandi
+                </label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <Icon name="lucide:lock" class="h-5 w-5 text-gray-400" />
+                  </div>
+                  <input
+                    :type="showPassword ? 'text' : 'password'"
+                    id="password"
+                    v-model="state.password"
+                    class="w-full pl-10 pr-12 py-3 border border-gray-300 rounded-xl 
+                           focus:outline-none focus:ring-2 focus:ring-primary-dark 
+                           focus:border-transparent transition-all duration-200 bg-gray-50 hover:bg-white"
+                    placeholder="Masukkan Password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    @click="showPassword = !showPassword"
+                    class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                  >
+                    <Icon
+                      :name="showPassword ? 'lucide:eye-off' : 'lucide:eye'"
+                      class="h-5 w-5 text-gray-400 hover:text-gray-600 transition-colors duration-200"
+                    />
+                  </button>
+                </div>
+              </div>
+
+              <button
+                :disabled="isLoading"
+                class="w-full flex justify-center items-center gap-2 font-mono font-bold rounded-lg py-3 px-6 text-lg
+                       border-2 border-primary-dark text-primary-dark hover:bg-primary-dark hover:text-white
+                       transition-all hover:shadow-none hover:translate-y-[3px]"
+                type="submit"
+              >
+                <template v-if="isLoading">
+                  <Icon name="lucide-loader-2" class="animate-spin inline-block mr-2" />
+                  Memproses...
+                </template>
+                <template v-else>
+                  <Icon name="lucide-log-in" />
+                  <span>Masuk</span>
+                </template>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-6 bg-white/60 backdrop-blur-sm rounded-2xl border border-gray-200 p-5 text-center">
+          <div class="flex items-center justify-center space-x-2 text-sm text-gray-600">
+            <div class="flex items-center">
+              <Icon name="lucide:shield" class="w-4 h-4 text-green-600" />
+              <span>Powered by Devaccto RPL</span>
+            </div>
+            <div class="w-1 h-4 bg-gray-300 rounded-full"></div>
+            <div class="flex items-center">
+              <span>© 2024 - SMK Plus PNB</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <form
-      action=""
-      class="glass-card flex flex-col gap-6  rounded-xl w-full max-w-md p-8 shadow-2xl z-10"
-      @submit.prevent="handleLogin"
-    >
-      <div class="flex flex-col items-center gap-2 text-center">
-        <img src="../../assets/images/logo.webp" alt="Logo" class="w-14" />
-        <h1 class="font-sans font-bold text-3xl text-primary-dark text-shadow-sm">LOGIN</h1>
-        <p class="text-primary-dark font-sans text-md text-shadow-sm">
-          Masukkan kredensial untuk masuk ke akun Anda
-        </p>
-      </div>
-
-      <div class="flex flex-col gap-2 text-primary-dark">
-        <label for="noInduk" class="text-sm font-medium">No Induk</label>
-        <input
-          class="bg-primary-light rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-primary-dark text-black"
-          type="text"
-          id="noInduk"
-          name="noInduk"
-          v-model="state.no_induk"
-          required
-        />
-      </div>
-
-      <div class="flex flex-col gap-2 text-primary-dark">
-        <label for="password" class="text-sm font-medium">Kata Sandi</label>
-        <input
-          class="bg-primary-light rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-primary-dark text-black"
-          type="password"
-          id="password"
-          name="password"
-          v-model="state.password"
-          required
-        />
-      </div>
-
-      <button
-        class="hover:bg-primary-dark hover:text-primary-light font-mono text-primary-dark font-bold border-2 border-primary-dark rounded-lg py-3 px-6 text-lg w-full transition-all hover:shadow-none hover:translate-y-[3px]"
-        type="submit"
-      >
-        Masuk
-      </button>
-    </form>
   </div>
 </template>
 
 <script lang="ts" setup>
-const { Login } = UseAuth()
+const { Login } = UseAuth();
+
+const isLoading = ref(false);
+const showPassword = ref(false);
 
 const state = ref({
-    no_induk: '',
-    password: ''
-  }
-  )
+  no_induk: "",
+  password: "",
+});
 
 const handleLogin = async () => {
   try {
-    await Login(state.value)
+    isLoading.value = true;
+    await Login(state.value);
   } catch (error) {
-    console.error('login gagal', error)
+    console.error("login gagal", error);
+  } finally {
+    isLoading.value = false;
   }
-}
+};
 </script>

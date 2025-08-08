@@ -1,5 +1,5 @@
 <template>
-  <div class="glass-card  rounded-lg shadow-sm border p-6 mb-6">
+  <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 mb-6">
     <div class="flex flex-col justify-center items-center sm:flex-row gap-4">
       <div class="flex-1">
         <div class="relative">
