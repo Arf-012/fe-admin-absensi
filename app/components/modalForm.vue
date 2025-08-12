@@ -1,0 +1,125 @@
+<template>
+  <div
+    v-if="visible"
+    class="glass-card fixed inset-0 flex items-center justify-center z-50"
+  >
+    <div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-md">
+      <h2 class="text-lg font-bold mb-4">Tambah User Baru</h2>
+
+      <form @submit.prevent="submitForm">
+        <div class="mb-3">
+          <label class="block text-sm font-medium">Nama</label>
+          <input
+            v-model="form.name"
+            type="text"
+            required
+            class="w-full border rounded p-2"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="block text-sm font-medium">No Induk</label>
+          <input
+            v-model="form.no_induk"
+            type="text"
+            required
+            class="w-full border rounded p-2"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="block text-sm font-medium">Email</label>
+          <input
+            v-model="form.email"
+            type="email"
+            required
+            class="w-full border rounded p-2"
+          />
+        </div>
+        <div class="mb-3">
+          <label class="block text-sm font-medium">Password</label>
+          <input
+            v-model="form.password"
+            type="text"
+            required
+            class="w-full border rounded p-2"
+          />
+        </div>
+        <div class="mb-3">
+          <label class="block text-sm font-medium mb-2">Role</label>
+          <div class="flex gap-4">
+            <label class="flex items-center gap-2">
+              <input
+                type="radio"
+                value="admin"
+                v-model="form.role"
+                required
+                class="accent-primary-dark"
+              />
+              admin
+            </label>
+            <label class="flex items-center gap-2">
+              <input
+                type="radio"
+                value="karyawan"
+                v-model="form.role"
+                required
+                class="accent-primary-dark"
+              />
+              guru
+            </label>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2">
+          <button
+            type="button"
+            @click="$emit('close')"
+            class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
+          >
+            Batal
+          </button>
+          <button
+            @click="$emit('saved')"
+            type="submit"
+            class="px-4 py-2 bg-primary-dark text-white rounded hover:bg-primary-red"
+          >
+            Simpan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from "vue";
+const apiUrl = useRuntimeConfig().public.apiBase;
+
+const props = defineProps({
+  visible: Boolean,
+});
+const emit = defineEmits(["close", "saved"]);
+
+const form = ref({
+  name: "",
+  no_induk: "",
+  email: "",
+  password: "",
+  role: "",
+});
+
+const submitForm = async () => {
+  // Panggil API POST untuk tambah user
+  try {
+    await $fetch(`${apiUrl}/auth/register`, {
+      method: "POST",
+      body: form.value,
+    });
+    emit("saved"); // beri tahu parent untuk refresh data
+    emit("close");
+  } catch (error) {
+    console.error("Gagal tambah user:", error);
+  }
+};
+</script>

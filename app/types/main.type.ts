@@ -35,3 +35,10 @@ export interface Attendance {
   keterangan: string | null;
   user: User;
 }
+
+export interface ApiError {
+  data?: {
+    message?: string;
+  };
+  message?: string;
+}

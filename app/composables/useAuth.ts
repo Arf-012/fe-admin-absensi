@@ -25,6 +25,26 @@ export const UseAuth = () => {
       console.error("Error:", error);
     }
   };
+  
+  const Register = async (data: any) => {
+    try {
+      const res: loginResponse = await $fetch(`${apiUrl}/auth/register`, {
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        method: "POST",
+        body: data,
+      });
+
+      if (res) {
+        navigateTo('/admin')
+        console.log(res)
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  };
 
 
   const Logout = async () => {
@@ -36,5 +56,5 @@ export const UseAuth = () => {
     }
   }
 
-  return { Login, Logout };
+  return { Login,Register, Logout };
 };

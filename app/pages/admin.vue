@@ -2,7 +2,8 @@
   <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 ">
     <HeaderPanel />
     <div class="flex flex-col gap-3 p-5">
-      <SearchFilter v-model:tanggal="tanggal" v-model:search="searchQuery" />
+      <SearchFilter v-model:tanggal="tanggal" v-model:search="searchQuery" @addUser="showAddUserModal = true" />
+      <ModalForm :visible="showAddUserModal" @close="showAddUserModal = false " @saved="handleSaved"/>
       <div class="flex justify-between items-center gap-2 w-full">
         <InfoCard
           text="Total Pegawai"
@@ -34,7 +35,17 @@
           text="Pegawai Alpha"
           :data="
             attendance
-              .filter((item) => item.keterangan_masuk === 'alpha')
+              .filter((item) => item.keterangan_masuk === 'tidak hadir')
+              .length.toString()
+          "
+          logo="lucide-user-x"
+          bg-color="bg-red-400"
+        />
+        <InfoCard
+          text="Pegawai Sakit"
+          :data="
+            attendance
+              .filter((item) => item.keterangan_masuk === 'sakit')
               .length.toString()
           "
           logo="lucide-user-x"
@@ -64,11 +75,18 @@
 import { ref, onMounted, nextTick } from "vue";
 
 const { attendance, fetchAttendance } = useAttendance();
+const { Register } = UseAuth()
 
 const tanggal = ref(new Date().toISOString().substring(0, 10));
 const searchQuery = ref("");
+const showAddUserModal = ref(false);
 
 const isLoading = ref(false);
+
+const handleSaved = () => {
+  showAddUserModal.value = false
+  fetchAttendance(tanggal.value)
+}
 
 onMounted(async () => {
   await nextTick();

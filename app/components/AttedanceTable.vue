@@ -33,8 +33,9 @@
                 class="p-3 rounded-2xl"
                 :class="{
                   'bg-green-600 font-semibold text-white': item.keterangan_masuk === 'hadir',
-                  'bg-primary-red font-semibold': item.keterangan_masuk === 'alpha',
+                  'bg-primary-red font-semibold': item.keterangan_masuk === 'tidak hadir',
                   'bg-yellow-300 font-semibold': item.keterangan_masuk === 'izin',
+                  'bg-red-300 font-semibold text-white' : item.keterangan_masuk === 'sakit'
                 }"
               >
                 {{ item.keterangan_masuk }}
