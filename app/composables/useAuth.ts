@@ -22,7 +22,8 @@ export const UseAuth = () => {
         console.log(res)
       }
     } catch (error) {
-      console.error("Error:", error);
+      console.error("login gagal:", error);
+      throw error;
     }
   };
   
