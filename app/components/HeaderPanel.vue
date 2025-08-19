@@ -7,7 +7,7 @@
             <p class="text-sm text-gray-600 mt-1">Kelola dan pantau absensi karyawan</p>
           </div>
           <div class="flex gap-2">
-            <button class="flex items-center gap-2 bg-primary-dark hover:bg-secondary-dark text-white px-4 py-2 rounded-lg transition-colors">
+            <button class="flex items-center gap-2 bg-primary-dark hover:bg-secondary-dark text-white px-4 py-2 rounded-lg transition-colors" @click="$emit('exportAttendance')">
               <icon name="lucide-file-down" />
               Export Data
             </button>
@@ -23,6 +23,8 @@
 
 <script lang="ts" setup>
   const { Logout } = UseAuth()
+
+  const emit = defineEmits(['exportAttendance', "close"])
 </script>
 
 <style>

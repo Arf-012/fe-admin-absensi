@@ -24,13 +24,13 @@
               {{ (currentPage - 1) * itemsPerPage + index + 1 }}
             </td>
             <td class="px-4 py-4 text-sm font-medium text-gray-900 text-center">{{ item.user.name }}</td>
-            <td class="px-4 py-4 text-sm text-gray-600 text-center">{{ item.user.email }}</td>
+            <td class="px-4 py-4 text-sm text-gray-600 text-center">{{ item.user.email }}img</td>
             <td class="px-4 py-4 text-sm text-gray-600 text-center">{{ item.tanggal }}</td>
             <td class="px-4 py-4 text-sm text-gray-600 text-center">{{ item.jam_masuk || "-" }}</td>
             <td class="px-4 py-4 text-sm text-gray-600 text-center">{{ item.jam_pulang || "-" }}</td>
             <td class="px-4 py-4 text-sm text-gray-600 text-center">
               <span
-                class="p-3 rounded-2xl"
+                class="px-2.5 self-center py-1 justify-center w-fit rounded-2xl"
                 :class="{
                   'bg-green-600 font-semibold text-white': item.keterangan_masuk === 'hadir',
                   'bg-primary-red font-semibold': item.keterangan_masuk === 'tidak hadir',

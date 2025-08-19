@@ -1,10 +1,11 @@
 <template>
   <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 ">
-    <HeaderPanel />
+    <HeaderPanel @exportAttendance="showModalExport = true"/>
     <div class="flex flex-col gap-3 p-5">
       <SearchFilter v-model:tanggal="tanggal" v-model:search="searchQuery" @addUser="showAddUserModal = true" />
       <ModalForm :visible="showAddUserModal" @close="showAddUserModal = false " @saved="handleSaved"/>
-      <div class="flex justify-between items-center gap-2 w-full">
+      <ModalExport :visible="showModalExport" @close="showModalExport = false"/>
+      <div class="flex flex-row justify-between items-center gap-2 w-full">
         <InfoCard
           text="Total Pegawai"
           :data="attendance.length.toString()"
@@ -80,6 +81,7 @@ const { Register } = UseAuth()
 const tanggal = ref(new Date().toISOString().substring(0, 10));
 const searchQuery = ref("");
 const showAddUserModal = ref(false);
+const showModalExport = ref(false);
 
 const isLoading = ref(false);
 
