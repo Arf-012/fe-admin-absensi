@@ -61,7 +61,7 @@
             <label class="flex items-center gap-2">
               <input
                 type="radio"
-                value="karyawan"
+                value="guru"
                 v-model="form.role"
                 required
                 class="accent-primary-dark"
@@ -80,7 +80,6 @@
             Batal
           </button>
           <button
-            @click="$emit('saved')"
             type="submit"
             class="px-4 py-2 bg-primary-dark text-white rounded hover:bg-primary-red"
           >
@@ -110,16 +109,22 @@ const form = ref({
 });
 
 const submitForm = async () => {
-  // Panggil API POST untuk tambah user
   try {
     await $fetch(`${apiUrl}/auth/register`, {
       method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+      },
       body: form.value,
     });
-    emit("saved"); // beri tahu parent untuk refresh data
-    emit("close");
-  } catch (error) {
-    console.error("Gagal tambah user:", error);
+
+    // kalau berhasil
+    emit("saved"); 
+    emit("close"); 
+  } catch (error: any) {
+    console.error("Gagal tambah user:", error?.response?._data || error);
   }
 };
+
 </script>
