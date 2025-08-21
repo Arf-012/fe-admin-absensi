@@ -20,7 +20,7 @@
         <div class="mb-3">
           <label class="block text-sm font-medium">No Induk</label>
           <input
-            v-model="form.no_induk"   
+            v-model="form.no_induk"
             type="text"
             required
             class="w-full border rounded p-2"
@@ -92,8 +92,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
 const apiUrl = useRuntimeConfig().public.apiBase;
+
+import Swal from "sweetalert2";
 
 const props = defineProps({
   visible: Boolean,
@@ -114,17 +115,31 @@ const submitForm = async () => {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Accept": "application/json",
+        Accept: "application/json",
       },
       body: form.value,
     });
 
-    // kalau berhasil
-    emit("saved"); 
-    emit("close"); 
+    Swal.fire({
+      icon: "success",
+      title: "Berhasil!",
+      text: "User baru berhasil ditambahkan.",
+      timer: 2000,
+      showConfirmButton: false,
+    });
+
+    emit("saved");
+    emit("close");
   } catch (error: any) {
+    Swal.fire({
+      icon: "error",
+      title: "Gagal!",
+      text:
+        error?.response?._data?.message ||
+        "Terjadi kesalahan saat menyimpan data.",
+    });
+
     console.error("Gagal tambah user:", error?.response?._data || error);
   }
 };
-
 </script>
