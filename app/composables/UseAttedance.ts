@@ -33,10 +33,9 @@ export const useAttendance = () => {
           "authorization": `Bearer ${token}`,
           "accept": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         },
-        responseType: "blob", // penting supaya dapat file
+        responseType: "blob", 
       });
 
-      // Buat file blob untuk di-download
       const blob = new Blob([response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");

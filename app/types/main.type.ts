@@ -31,7 +31,9 @@ export interface Attendance {
   jam_masuk: string | null;
   jam_pulang: string | null;
   keterangan_masuk: string;
+  photo_masuk: string | null;
   keterangan_pulang: string;
+  photo_keluar: string | null;
   keterangan: string | null;
   user: User;
 }
