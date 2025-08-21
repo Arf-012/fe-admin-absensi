@@ -18,8 +18,13 @@ export const UseAuth = () => {
       setToken(res.token)
 
       if (res) {
-        navigateTo('/admin')
-        console.log(res)
+        if (res.user.role === "admin") {
+          navigateTo('/admin')
+          console.log(res)
+        }
+        else {
+          throw new Error("Unauthorized access: User is not an admin.");
+        }
       }
     } catch (error) {
       console.error("login gagal:", error);

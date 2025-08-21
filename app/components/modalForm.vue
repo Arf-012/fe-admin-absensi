@@ -20,7 +20,7 @@
         <div class="mb-3">
           <label class="block text-sm font-medium">No Induk</label>
           <input
-            v-model="form.no_induk"
+            v-model="form.no_induk"   
             type="text"
             required
             class="w-full border rounded p-2"
