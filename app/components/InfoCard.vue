@@ -4,7 +4,7 @@
       <icon :name="logo" class="w-8 h-8" :class="iconColor" />
     </span>
     <p class="font-medium">{{ text }}</p>
-    <p class="text-xl font-bold">{{ data }}</p>
+    <p class="text-xl font-bold">{{ data || value}}</p>
   </div>
 </template>
 
@@ -12,6 +12,7 @@
 const props = defineProps({
   text: String,
   data: String,
+  value: Number,
   logo: {
     type: String,
     default: "lucide-info"

@@ -36,6 +36,7 @@
                 :class="{
                   'bg-green-600 font-semibold text-white': item.keterangan_masuk === 'hadir',
                   'bg-primary-red font-semibold': item.keterangan_masuk === 'tidak hadir',
+                  'bg-red-900 font-semibold': item.keterangan_masuk === 'Telat',
                   'bg-yellow-300 font-semibold': item.keterangan_masuk === 'izin',
                   'bg-red-300 font-semibold text-white': item.keterangan_masuk === 'sakit'
                 }"

@@ -8,7 +8,7 @@
       <div class="flex flex-row justify-between items-center gap-2 w-full">
         <InfoCard
           text="Total Pegawai"
-          :data="attendance.length.toString()"
+          :value="TotalUser"
           logo="lucide-users"
           bg-color="bg-purple-400"
         />
@@ -75,13 +75,15 @@
 <script setup lang="ts">
 import { ref, onMounted, nextTick } from "vue";
 
-const { attendance, fetchAttendance } = useAttendance();
+const { attendance, fetchAttendance, CountAllUser } = useAttendance();
 const { Register } = UseAuth()
 
 const tanggal = ref(new Date().toISOString().substring(0, 10));
 const searchQuery = ref("");
 const showAddUserModal = ref(false);
 const showModalExport = ref(false);
+
+const TotalUser = ref(0)
 
 const isLoading = ref(false);
 
@@ -93,6 +95,7 @@ const handleSaved = () => {
 
 onMounted(async () => {
   await nextTick();
+  TotalUser.value = await CountAllUser()
   fetchAttendance(tanggal.value);
 });
 

@@ -1,4 +1,4 @@
-import type { Attendance } from "~/types/main.type";
+import type { Attendance, UserCount } from "~/types/main.type";
 
 export const useAttendance = () => {
   const { getToken } = UseStorage()
@@ -24,35 +24,63 @@ export const useAttendance = () => {
     }
   };
 
-  const exportAttendance = async (from: string, to: string) => {
+const exportAttendance = async (from: string, to: string) => {
     try {
-      const token = await getToken()
-      const response = await $fetch<Blob>(`${apiUrl}/v1/admin/export-absensi?from=${from}&to=${to}`, {
-        method: "GET",
-        headers: {
-          "authorization": `Bearer ${token}`,
-          "accept": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-        },
-        responseType: "blob", 
-      });
+        const token = await getToken();
+        
+        const response = await fetch(`${apiUrl}/v1/admin/export-absensi?from=${from}&to=${to}`, {
+            method: "GET",
+            headers: {
+                "authorization": `Bearer ${token}`,
+                "accept": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "content-type": "aplication/json"
+            }
+        });
 
-      const blob = new Blob([response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `absensi-${from}-to-${to}.xlsx`;
-      a.click();
-      window.URL.revokeObjectURL(url);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `absensi-${from}-to-${to}.xlsx`;
+        document.body.appendChild(a); 
+        a.click();
+        document.body.removeChild(a); 
+        window.URL.revokeObjectURL(url);
+        
     } catch (error) {
-      console.error("Gagal export data:", error);
-    } finally {
+        console.error("Gagal export data:", error);
+        alert('Gagal mengunduh file. Silakan coba lagi.');
     }
-  };
+};
+
+const CountAllUser = async () => {
+  const token = await getToken()
+
+    try {
+        const res = await $fetch<UserCount>(`${apiUrl}/v1/admin/count-user`, {
+          method: "GET",
+          headers: {
+            "authorization": `Bearer ${token}`,
+            "Content-Type": "application/json",
+          }
+        })
+
+        return res.user_count
+    } catch (error) {
+        console.error("Error fetching user count:", error);
+        return 0
+    }
+}
 
 
   return {
     attendance,
     fetchAttendance,
-    exportAttendance
+    exportAttendance,
+    CountAllUser
   };
 };  

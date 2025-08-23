@@ -44,3 +44,7 @@ export interface ApiError {
   };
   message?: string;
 }
+
+export interface UserCount {
+  user_count: number;
+}
