@@ -69,10 +69,10 @@ const CountAllUser = async () => {
           }
         })
 
-        return res.user_count
+        return res
     } catch (error) {
         console.error("Error fetching user count:", error);
-        return 0
+        return null
     }
 }
 

@@ -1,17 +1,53 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 ">
-    <HeaderPanel @exportAttendance="showModalExport = true"/>
+  <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50">
+    <HeaderPanel @exportAttendance="showModalExport = true" />
+
     <div class="flex flex-col gap-3 p-5">
-      <SearchFilter v-model:tanggal="tanggal" v-model:search="searchQuery" @addUser="showAddUserModal = true" />
-      <ModalForm :visible="showAddUserModal" @close="showAddUserModal = false " @saved="handleSaved"/>
-      <ModalExport :visible="showModalExport" @close="showModalExport = false"/>
+      <SearchFilter
+        v-model:tanggal="tanggal"
+        v-model:search="searchQuery"
+        @addUser="showAddUserModal = true"
+      />
+
+      <ModalForm
+        :visible="showAddUserModal"
+        @close="showAddUserModal = false"
+        @saved="handleSaved"
+      />
+
+      <ModalExport
+        :visible="showModalExport"
+        @close="showModalExport = false"
+      />
+
+      <!-- Card Section -->
       <div class="flex flex-row justify-between items-center gap-2 w-full">
-        <InfoCard
+        <!-- Total Pegawai Card -->
+        <UsersCard
+          v-if="userCount"
           text="Total Pegawai"
-          :value="TotalUser"
+          :value="userCount.total_users"
           logo="lucide-users"
-          bg-color="bg-purple-400"
-        />
+          bg-color="bg-blue-100"
+          icon-color="text-blue-500"
+          :details="userCount.per_role"
+        >
+          <template #icon>
+            <Icon name="lucide-users" class="w-8 h-8 text-blue-500" />
+          </template>
+
+          <template #details>
+            <div
+              v-for="(count, role) in userCount.per_role"
+              :key="role"
+              class="flex justify-between text-sm text-gray-600"
+            >
+              <span class="capitalize">{{ role }}</span>
+              <span>{{ count }}</span>
+            </div>
+          </template>
+        </UsersCard>
+
         <InfoCard
           text="Pegawai Hadir"
           :data="
@@ -22,6 +58,7 @@
           logo="lucide-user-check"
           bg-color="bg-green-400"
         />
+
         <InfoCard
           text="Pegawai Izin"
           :data="
@@ -32,6 +69,7 @@
           logo="lucide-user-plus"
           bg-color="bg-yellow-400"
         />
+
         <InfoCard
           text="Pegawai Alpha"
           :data="
@@ -42,6 +80,7 @@
           logo="lucide-user-x"
           bg-color="bg-red-400"
         />
+
         <InfoCard
           text="Pegawai Sakit"
           :data="
@@ -53,12 +92,14 @@
           bg-color="bg-red-400"
         />
       </div>
+
+      <!-- Attendance Table -->
       <AttedanceTable
         v-if="attendance.length > 0"
         :data="attendance"
         :search="searchQuery"
       />
-      <div v-else class=" rounded-2xl p-5">
+      <div v-else class="rounded-2xl p-5">
         <div class="text-center text-primary-dark text-5xl">
           <Icon name="lucide-calendar" />
           <p class="text-gray-500 text-lg font-medium">
@@ -66,41 +107,35 @@
           </p>
         </div>
       </div>
-      <Footer/>
 
+      <Footer />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from "vue";
-
+import type { UserCount } from "~/types/main.type";
 const { attendance, fetchAttendance, CountAllUser } = useAttendance();
-const { Register } = UseAuth()
+const { Register } = UseAuth();
 
 const tanggal = ref(new Date().toISOString().substring(0, 10));
 const searchQuery = ref("");
 const showAddUserModal = ref(false);
 const showModalExport = ref(false);
 
-const TotalUser = ref(0)
-
-const isLoading = ref(false);
+const userCount = ref<UserCount | null>(null);
 
 const handleSaved = () => {
-  
-  showAddUserModal.value = false
-  fetchAttendance(tanggal.value)
-}
+  showAddUserModal.value = false;
+  fetchAttendance(tanggal.value);
+};
 
 onMounted(async () => {
-  await nextTick();
-  TotalUser.value = await CountAllUser()
+  userCount.value = await CountAllUser();
   fetchAttendance(tanggal.value);
 });
 
 watch(tanggal, (newTanggal) => {
   fetchAttendance(newTanggal);
-  console.log("Tanggal updated:", newTanggal);
 });
 </script>

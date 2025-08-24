@@ -46,5 +46,6 @@ export interface ApiError {
 }
 
 export interface UserCount {
-  user_count: number;
+  total_users: number;
+  per_role: Record<string, number>;
 }

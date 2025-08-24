@@ -147,9 +147,7 @@ const handleLogin = async () => {
     errorMessage.value = "";
     await Login(state.value);
   } catch (err) {
-    const error = err as ApiError;
-    errorMessage.value =
-      error?.data?.message || error?.message || "Terjadi kesalahan saat login.";
+    errorMessage.value = "Terjadi kesalahan saat login.";
   } finally {
     isLoading.value = false;
   }
