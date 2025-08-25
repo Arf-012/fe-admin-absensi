@@ -111,7 +111,7 @@ const form = ref({
 
 const submitForm = async () => {
   try {
-    await $fetch(`${apiUrl}/auth/register`, {
+    await $fetch(`${apiUrl}/api/auth/register`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
