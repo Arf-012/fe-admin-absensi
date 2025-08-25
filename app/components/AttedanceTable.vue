@@ -2,19 +2,12 @@
       <div
       v-if="showModal"
       class=" glass-card fixed inset-0 flex items-center justify-center z-50"
+      @click.self="closeModal"
     >
       <div
         class="flex max-w-4xl max-h-[90vh] w-auto h-auto bg-white rounded-lg shadow-lg overflow-hidden"
       >
-        <!-- Tombol close -->
-        <button
-          @click="closeModal"
-          class=" bg-white rounded-full p-1 shadow hover:bg-gray-200 z-10"
-        >
-          ✖
-        </button>
 
-        <!-- Gambar -->
         <img
           v-if="selectedPhoto"
           :src="`${apiUrl}/storage/${selectedPhoto}`"
@@ -40,6 +33,9 @@
             </th>
             <th class="px-4 py-3 text-center text-xs font-semibold">
               Keterangan Masuk
+            </th>
+            <th class="px-4 py-3 text-center text-xs font-semibold">
+              Keterangan
             </th>
             <th class="px-4 py-3 text-center text-xs font-semibold">
               Foto Masuk
@@ -72,22 +68,23 @@
             </td>
             <td class="px-4 py-4 text-sm text-center">
               <span
-                class="px-2.5 py-1 rounded-2xl"
-                :class="{
+              class="px-2.5 py-1 rounded-2xl"
+              :class="{
                   'bg-green-600 font-semibold text-white':
-                    item.keterangan_masuk === 'hadir',
+                  item.keterangan_masuk === 'hadir',
                   'bg-primary-red font-semibold':
-                    item.keterangan_masuk === 'tidak hadir',
+                  item.keterangan_masuk === 'tidak hadir',
                   'bg-red-900 font-semibold': item.keterangan_masuk === 'Telat',
                   'bg-yellow-300 font-semibold':
                     item.keterangan_masuk === 'izin',
                   'bg-red-300 font-semibold text-white':
-                    item.keterangan_masuk === 'sakit',
+                  item.keterangan_masuk === 'sakit',
                 }"
               >
-                {{ item.keterangan_masuk }}
-              </span>
-            </td>
+              {{ item.keterangan_masuk }}
+            </span>
+          </td>
+          <td class="px-4 py-4 text-sm text-center">{{ item.keterangan }}</td>
             <td class="px-4 py-4 text-sm text-center">
               <button
                 v-if="item.photo_masuk"
