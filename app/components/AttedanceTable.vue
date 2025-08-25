@@ -1,4 +1,28 @@
 <template>
+      <div
+      v-if="showModal"
+      class=" glass-card fixed inset-0 flex items-center justify-center z-50"
+    >
+      <div
+        class="flex max-w-4xl max-h-[90vh] w-auto h-auto bg-white rounded-lg shadow-lg overflow-hidden"
+      >
+        <!-- Tombol close -->
+        <button
+          @click="closeModal"
+          class=" bg-white rounded-full p-1 shadow hover:bg-gray-200 z-10"
+        >
+          ✖
+        </button>
+
+        <!-- Gambar -->
+        <img
+          v-if="selectedPhoto"
+          :src="`https://api-absensi.synchronizeteams.my.id/storage/${selectedPhoto}`"
+          alt="Foto Absensi"
+          class="max-w-full max-h-[90vh] "
+        />
+      </div>
+    </div>
   <div class="glass-card rounded-lg shadow-sm border overflow-hidden">
     <div class="overflow-x-auto">
       <table class="w-full">
@@ -8,12 +32,24 @@
             <th class="px-4 py-3 text-center text-xs font-semibold">Nama</th>
             <th class="px-4 py-3 text-center text-xs font-semibold">Email</th>
             <th class="px-4 py-3 text-center text-xs font-semibold">Tanggal</th>
-            <th class="px-4 py-3 text-center text-xs font-semibold">Jam Masuk</th>
-            <th class="px-4 py-3 text-center text-xs font-semibold">Jam Pulang</th>
-            <th class="px-4 py-3 text-center text-xs font-semibold">Keterangan Masuk</th>
-            <th class="px-4 py-3 text-center text-xs font-semibold">Foto Masuk</th>
-            <th class="px-4 py-3 text-center text-xs font-semibold">Keterangan Pulang</th>
-            <th class="px-4 py-3 text-center text-xs font-semibold">Foto Pulang</th>
+            <th class="px-4 py-3 text-center text-xs font-semibold">
+              Jam Masuk
+            </th>
+            <th class="px-4 py-3 text-center text-xs font-semibold">
+              Jam Pulang
+            </th>
+            <th class="px-4 py-3 text-center text-xs font-semibold">
+              Keterangan Masuk
+            </th>
+            <th class="px-4 py-3 text-center text-xs font-semibold">
+              Foto Masuk
+            </th>
+            <th class="px-4 py-3 text-center text-xs font-semibold">
+              Keterangan Pulang
+            </th>
+            <th class="px-4 py-3 text-center text-xs font-semibold">
+              Foto Pulang
+            </th>
           </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
@@ -28,17 +64,25 @@
             <td class="px-4 py-4 text-sm text-center">{{ item.user.name }}</td>
             <td class="px-4 py-4 text-sm text-center">{{ item.user.email }}</td>
             <td class="px-4 py-4 text-sm text-center">{{ item.tanggal }}</td>
-            <td class="px-4 py-4 text-sm text-center">{{ item.jam_masuk || "-" }}</td>
-            <td class="px-4 py-4 text-sm text-center">{{ item.jam_pulang || "-" }}</td>
+            <td class="px-4 py-4 text-sm text-center">
+              {{ item.jam_masuk || "-" }}
+            </td>
+            <td class="px-4 py-4 text-sm text-center">
+              {{ item.jam_pulang || "-" }}
+            </td>
             <td class="px-4 py-4 text-sm text-center">
               <span
                 class="px-2.5 py-1 rounded-2xl"
                 :class="{
-                  'bg-green-600 font-semibold text-white': item.keterangan_masuk === 'hadir',
-                  'bg-primary-red font-semibold': item.keterangan_masuk === 'tidak hadir',
+                  'bg-green-600 font-semibold text-white':
+                    item.keterangan_masuk === 'hadir',
+                  'bg-primary-red font-semibold':
+                    item.keterangan_masuk === 'tidak hadir',
                   'bg-red-900 font-semibold': item.keterangan_masuk === 'Telat',
-                  'bg-yellow-300 font-semibold': item.keterangan_masuk === 'izin',
-                  'bg-red-300 font-semibold text-white': item.keterangan_masuk === 'sakit'
+                  'bg-yellow-300 font-semibold':
+                    item.keterangan_masuk === 'izin',
+                  'bg-red-300 font-semibold text-white':
+                    item.keterangan_masuk === 'sakit',
                 }"
               >
                 {{ item.keterangan_masuk }}
@@ -54,7 +98,9 @@
               </button>
               <span v-else>-</span>
             </td>
-            <td class="px-4 py-4 text-sm text-center">{{ item.keterangan_pulang }}</td>
+            <td class="px-4 py-4 text-sm text-center">
+              {{ item.keterangan_pulang }}
+            </td>
             <td class="px-4 py-4 text-sm text-center">
               <button
                 v-if="item.photo_keluar"
@@ -72,26 +118,48 @@
 
     <!-- Pagination -->
     <div class="flex justify-center p-2 mt-4 gap-1">
-      <button @click="goToPage(1)" :disabled="currentPage === 1" class="px-3 py-1 border rounded">«</button>
-      <button @click="goToPage(currentPage - 1)" :disabled="currentPage === 1" class="px-3 py-1 border rounded">‹</button>
+      <button
+        @click="goToPage(1)"
+        :disabled="currentPage === 1"
+        class="px-3 py-1 border rounded"
+      >
+        «
+      </button>
+      <button
+        @click="goToPage(currentPage - 1)"
+        :disabled="currentPage === 1"
+        class="px-3 py-1 border rounded"
+      >
+        ‹
+      </button>
       <button
         v-for="page in visiblePages"
         :key="page"
         @click="goToPage(page)"
-        :class="['px-3 py-1 border rounded', { 'bg-primary-dark text-white': currentPage === page }]"
+        :class="[
+          'px-3 py-1 border rounded',
+          { 'bg-primary-dark text-white': currentPage === page },
+        ]"
       >
         {{ page }}
       </button>
-      <button @click="goToPage(currentPage + 1)" :disabled="currentPage === totalPages" class="px-3 py-1 border rounded">›</button>
-      <button @click="goToPage(totalPages)" :disabled="currentPage === totalPages" class="px-3 py-1 border rounded">»</button>
+      <button
+        @click="goToPage(currentPage + 1)"
+        :disabled="currentPage === totalPages"
+        class="px-3 py-1 border rounded"
+      >
+        ›
+      </button>
+      <button
+        @click="goToPage(totalPages)"
+        :disabled="currentPage === totalPages"
+        class="px-3 py-1 border rounded"
+      >
+        »
+      </button>
     </div>
 
-    <div v-if="showModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div class="bg-white p-4 rounded-lg shadow-lg relative max-w-lg w-full">
-        <button @click="closeModal" class="absolute top-2 right-2 text-gray-600 hover:text-gray-900">✖</button>
-        <img v-if="selectedPhoto" alt="Foto Absensi" class="w-full h-auto rounded-lg" />
-      </div>
-    </div>
+
   </div>
 </template>
 
@@ -139,7 +207,10 @@ const paginatedData = computed(() => {
 });
 
 const visiblePages = computed(() => {
-  let startPage = Math.max(1, currentPage.value - Math.floor(maxVisiblePages / 2));
+  let startPage = Math.max(
+    1,
+    currentPage.value - Math.floor(maxVisiblePages / 2)
+  );
   let endPage = startPage + maxVisiblePages - 1;
 
   if (endPage > totalPages.value) {
