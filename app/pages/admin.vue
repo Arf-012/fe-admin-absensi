@@ -1,8 +1,8 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-gradient-to-br from-blue-50 to-indigo-50">
+  <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50">
     <HeaderPanel @exportAttendance="showModalExport = true" />
 
-    <div class="flex-grow flex flex-col gap-3 p-5">
+    <div class="flex flex-col gap-3 p-5">
       <SearchFilter
         v-model:tanggal="tanggal"
         v-model:search="searchQuery"
@@ -20,9 +20,80 @@
         @close="showModalExport = false"
       />
 
+      <!-- Card Section -->
       <div class="flex flex-row justify-between items-center gap-2 w-full">
+        <!-- Total Pegawai Card -->
+        <UsersCard
+          v-if="userCount"
+          text="Total Pegawai"
+          :value="userCount.total_users"
+          logo="lucide-users"
+          bg-color="bg-blue-100"
+          icon-color="text-blue-500"
+          :details="userCount.per_role"
+        >
+          <template #icon>
+            <Icon name="lucide-users" class="w-8 h-8 text-blue-500" />
+          </template>
+
+          <template #details>
+            <div
+              v-for="(count, role) in userCount.per_role"
+              :key="role"
+              class="flex justify-between text-sm text-gray-600"
+            >
+              <span class="capitalize">{{ role }}</span>
+              <span>{{ count }}</span>
+            </div>
+          </template>
+        </UsersCard>
+
+        <InfoCard
+          text="Pegawai Hadir"
+          :data="
+            attendance
+              .filter((item) => item.keterangan_masuk === 'hadir')
+              .length.toString()
+          "
+          logo="lucide-user-check"
+          bg-color="bg-green-400"
+        />
+
+        <InfoCard
+          text="Pegawai Izin"
+          :data="
+            attendance
+              .filter((item) => item.keterangan_masuk === 'izin')
+              .length.toString()
+          "
+          logo="lucide-user-plus"
+          bg-color="bg-yellow-400"
+        />
+
+        <InfoCard
+          text="Pegawai Alpha"
+          :data="
+            attendance
+              .filter((item) => item.keterangan_masuk === 'tidak hadir')
+              .length.toString()
+          "
+          logo="lucide-user-x"
+          bg-color="bg-red-400"
+        />
+
+        <InfoCard
+          text="Pegawai Sakit"
+          :data="
+            attendance
+              .filter((item) => item.keterangan_masuk === 'sakit')
+              .length.toString()
+          "
+          logo="lucide-user-x"
+          bg-color="bg-red-400"
+        />
       </div>
 
+      <!-- Attendance Table -->
       <AttedanceTable
         v-if="attendance.length > 0"
         :data="attendance"
@@ -36,12 +107,11 @@
           </p>
         </div>
       </div>
-    </div>
 
-    <Footer />
+      <Footer />
+    </div>
   </div>
 </template>
-
 
 <script setup lang="ts">
 import type { UserCount } from "~/types/main.type";
