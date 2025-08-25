@@ -17,7 +17,7 @@
         <!-- Gambar -->
         <img
           v-if="selectedPhoto"
-          :src="`https://api-absensi.synchronizeteams.my.id/storage/${selectedPhoto}`"
+          :src="`${apiUrl}/storage/${selectedPhoto}`"
           alt="Foto Absensi"
           class="max-w-full max-h-[90vh] "
         />
@@ -165,6 +165,8 @@
 
 <script lang="ts" setup>
 import type { Attendance } from "~/types/main.type";
+const apiUrl = useRuntimeConfig().public.apiBase;
+
 
 const props = defineProps<{
   data: Attendance[];

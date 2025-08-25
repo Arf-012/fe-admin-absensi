@@ -7,7 +7,7 @@ export const UseAuth = () => {
 
   const Login = async (data: any) => {
     try {
-      const res: loginResponse = await $fetch(`${apiUrl}/auth/login`, {
+      const res: loginResponse = await $fetch(`${apiUrl}/api/auth/login`, {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
@@ -34,7 +34,7 @@ export const UseAuth = () => {
   
   const Register = async (data: any) => {
     try {
-      const res: loginResponse = await $fetch(`${apiUrl}/auth/register`, {
+      const res: loginResponse = await $fetch(`${apiUrl}/api/auth/register`, {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",

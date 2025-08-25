@@ -9,7 +9,7 @@ export const useAttendance = () => {
   const fetchAttendance = async (tanggal: string) => {
     const token = await getToken()
     try {
-      const res = await $fetch<Attendance[]>(`${apiUrl}/v1/absen/cek/${tanggal}`, {
+      const res = await $fetch<Attendance[]>(`${apiUrl}/api/v1/absen/cek/${tanggal}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -28,7 +28,7 @@ const exportAttendance = async (from: string, to: string) => {
     try {
         const token = await getToken();
         
-        const response = await fetch(`${apiUrl}/v1/admin/export-absensi?from=${from}&to=${to}`, {
+        const response = await fetch(`${apiUrl}/api/v1/admin/export-absensi?from=${from}&to=${to}`, {
             method: "GET",
             headers: {
                 "authorization": `Bearer ${token}`,
@@ -61,7 +61,7 @@ const CountAllUser = async () => {
   const token = await getToken()
 
     try {
-        const res = await $fetch<UserCount>(`${apiUrl}/v1/admin/count-user`, {
+        const res = await $fetch<UserCount>(`${apiUrl}/api/v1/admin/count-user`, {
           method: "GET",
           headers: {
             "authorization": `Bearer ${token}`,
