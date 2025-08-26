@@ -21,7 +21,7 @@
       />
 
       <!-- Card Section -->
-      <div class="flex flex-row justify-between items-center gap-2 w-full">
+      <div class="flex flex-row flex-wrap justify-between items-center gap-2 w-full">
         <!-- Total Pegawai Card -->
         <UsersCard
           v-if="userCount"
