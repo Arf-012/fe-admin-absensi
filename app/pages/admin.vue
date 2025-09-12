@@ -21,7 +21,9 @@
       />
 
       <!-- Card Section -->
-      <div class="flex flex-wrap md:flex-nowrap flex-row justify-between items-center gap-2 w-full">
+      <div
+        class="flex flex-wrap md:flex-nowrap flex-row justify-between items-center gap-2 w-full"
+      >
         <!-- Total Pegawai Card -->
         <UsersCard
           v-if="userCount"
@@ -99,13 +101,21 @@
         :data="attendance"
         :search="searchQuery"
       />
-      <div v-else class="rounded-2xl p-5">
+      <div v-else-if="attendance.length === 0 && !isLoading" class="rounded-2xl p-5">
         <div class="text-center text-primary-dark text-5xl">
           <Icon name="lucide-calendar" />
           <p class="text-gray-500 text-lg font-medium">
             Tidak ada data absensi untuk tanggal ini.
           </p>
         </div>
+      </div>
+
+      <div v-else-if="isLoading" class="flex justify-center items-center h-64">
+        <Icon
+          name="lucide-loader-2"
+          size="8rem"
+          class="animate-spin inline-block"
+        />
       </div>
 
       <Footer />
@@ -116,12 +126,12 @@
 <script setup lang="ts">
 import type { UserCount } from "~/types/main.type";
 const { attendance, fetchAttendance, CountAllUser } = useAttendance();
-const { Register } = UseAuth();
 
 const tanggal = ref(new Date().toISOString().substring(0, 10));
 const searchQuery = ref("");
 const showAddUserModal = ref(false);
 const showModalExport = ref(false);
+const isLoading = ref(false);
 
 const userCount = ref<UserCount | null>(null);
 
@@ -130,9 +140,20 @@ const handleSaved = () => {
   fetchAttendance(tanggal.value);
 };
 
+const loadData = async () => {
+  isLoading.value = true;
+  try {
+    userCount.value = await CountAllUser();
+    fetchAttendance(tanggal.value);
+  } catch (error) {
+    console.error("Error loading data:", error);
+  } finally {
+    isLoading.value = false;
+  }
+};
+
 onMounted(async () => {
-  userCount.value = await CountAllUser();
-  fetchAttendance(tanggal.value);
+  loadData();
 });
 
 watch(tanggal, (newTanggal) => {

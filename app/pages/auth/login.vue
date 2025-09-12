@@ -87,7 +87,7 @@
 
               <button
                 :disabled="isLoading"
-                class="w-full flex justify-center items-center gap-2 font-mono font-bold rounded-lg py-3 px-6 text-lg border-2 border-primary-dark text-primary-dark hover:bg-primary-dark hover:text-white transition-all hover:shadow-none hover:translate-y-[3px]"
+                class="w-full flex justify-center items-center gap-2 font-bold rounded-lg py-3 px-6 text-lg border-2 border-primary-dark text-primary-dark hover:bg-primary-dark hover:text-white transition-all hover:shadow-none hover:translate-y-[3px]"
                 type="submit"
               >
                 <template v-if="isLoading">
