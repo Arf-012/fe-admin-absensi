@@ -40,7 +40,6 @@ const { exportAttendance } = useAttendance();
 const submitExport = async () => {
   if (!fromDate.value || !toDate.value) return;
   await exportAttendance(fromDate.value, toDate.value);
-  emit("exported"); // bisa dipakai parent untuk refresh
-  emit("close");
+  emit("exported"); 
 };
 </script>
