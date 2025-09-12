@@ -114,47 +114,12 @@
     </div>
 
     <!-- Pagination -->
-    <div class="flex justify-center p-2 mt-4 gap-1">
-      <button
-        @click="goToPage(1)"
-        :disabled="currentPage === 1"
-        class="px-3 py-1 border rounded"
-      >
-        «
-      </button>
-      <button
-        @click="goToPage(currentPage - 1)"
-        :disabled="currentPage === 1"
-        class="px-3 py-1 border rounded"
-      >
-        ‹
-      </button>
-      <button
-        v-for="page in visiblePages"
-        :key="page"
-        @click="goToPage(page)"
-        :class="[
-          'px-3 py-1 border rounded',
-          { 'bg-primary-dark text-white': currentPage === page },
-        ]"
-      >
-        {{ page }}
-      </button>
-      <button
-        @click="goToPage(currentPage + 1)"
-        :disabled="currentPage === totalPages"
-        class="px-3 py-1 border rounded"
-      >
-        ›
-      </button>
-      <button
-        @click="goToPage(totalPages)"
-        :disabled="currentPage === totalPages"
-        class="px-3 py-1 border rounded"
-      >
-        »
-      </button>
-    </div>
+    <Pagination
+      :page="currentPage"
+      :totalPages="totalPages"
+      :visiblePages="visiblePages"
+      @go-to="goToPage"
+    />
 
 
   </div>
@@ -169,7 +134,7 @@ const props = defineProps<{
   data: Attendance[];
   search: string;
 }>();
-
+  
 const currentPage = ref(1);
 const itemsPerPage = 10;
 const maxVisiblePages = 5;

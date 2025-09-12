@@ -1,15 +1,16 @@
+<!-- components/AppLayout.vue -->
 <template>
-  <div>
-    <HeaderPanel @exportAttendance="showModalExport = true" />
-    <slot />
-    <Footer/>
+  <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50">
+    <HeaderPanel @exportAttendance="$emit('exportAttendance')" />
+    
+    <div class="flex flex-col gap-3 p-5">
+      <slot />
+    </div>
+    
+    <Footer />
   </div>
 </template>
 
-<script lang="ts" setup>
-  const showModalExport = ref(false);
+<script setup lang="ts">
+defineEmits(['exportAttendance'])
 </script>
-
-<style>
-
-</style>

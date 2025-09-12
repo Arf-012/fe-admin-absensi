@@ -114,6 +114,11 @@
 </template>
 
 <script setup lang="ts">
+definePageMeta({
+    middleware: 'auth'
+})
+
+
 import type { UserCount } from "~/types/main.type";
 const { attendance, fetchAttendance, CountAllUser } = useAttendance();
 const { Register } = UseAuth();
