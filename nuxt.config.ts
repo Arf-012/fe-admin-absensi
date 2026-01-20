@@ -18,7 +18,7 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      apiBase: "https://api-absensi.synchronizeteams.my.id",
+      apiBase: "https://api-absensi.smkpluspnb.sch.id",
     },
   },
   
