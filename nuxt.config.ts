@@ -2,15 +2,17 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
   css: ["~/assets/css/main.css"],
-  modules: ['@nuxt/icon'],
+  modules: ["@nuxt/icon"],
   icon: {
     serverBundle: {
-      collections: ['lucide'] // <!--- this
-    }
+      collections: ["lucide"], // <!--- this
+    },
+  },
+  nitro: {
+    preset: "static",
   },
   // modules:["@nuxt/icon"],
   vite: {
@@ -21,5 +23,4 @@ export default defineNuxtConfig({
       apiBase: "https://api-absensi.smkpluspnb.sch.id",
     },
   },
-  
 });
