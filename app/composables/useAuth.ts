@@ -56,7 +56,7 @@ export const UseAuth = () => {
   const Logout = async () => {
     try {
       setToken("")
-      return navigateTo("auth/login")
+      return navigateTo("/auth/login")
     } catch (error) {
       console.error("Error during Logout")
     }
