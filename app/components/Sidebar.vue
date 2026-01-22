@@ -59,6 +59,18 @@
             <span class="ml-3 font-medium">Izin</span>
           </NuxtLink>
 
+          <NuxtLink
+            to="/manageUsers"
+            class="flex items-center px-4 py-3 text-gray-700 rounded-xl hover:bg-blue-50 hover:text-blue-700 transition-all duration-200 group">
+            <div
+              class="flex items-center justify-center w-10 h-10 rounded-lg bg-gray-100 group-hover:bg-blue-100 transition-colors duration-200">
+              <Icon
+                name="lucide:user-plus"
+                class="w-5 h-5 text-gray-600 group-hover:text-blue-700" />
+            </div>
+            <span class="ml-3 font-medium">Manajemen User</span>
+          </NuxtLink>
+
           <button
 
             @click="$emit('logout')"
