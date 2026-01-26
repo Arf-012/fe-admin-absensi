@@ -68,6 +68,26 @@
               />
               guru
             </label>
+            <label class="flex items-center gap-2">
+              <input
+                type="radio"
+                value="satpam"
+                v-model="form.role"
+                required
+                class="accent-primary-dark"
+              />
+              satpam
+            </label>
+            <label class="flex items-center gap-2">
+              <input
+                type="radio"
+                value="ob"
+                v-model="form.role"
+                required
+                class="accent-primary-dark"
+              />
+              ob
+            </label>
           </div>
         </div>
 

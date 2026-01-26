@@ -1,5 +1,4 @@
 <template>
-  <!-- Edit User Modal -->
   <ModalEditUser
     :visible="showEditModal"
     :user="selectedUser"
@@ -7,7 +6,6 @@
     @saved="handleUserUpdated"
   />
 
-  <!-- Delete Confirmation Modal -->
   <ModalDeleteUser
     :visible="showDeleteModal"
     :user="selectedUser"
@@ -16,8 +14,9 @@
   />
 
   <div class="glass-card rounded-lg shadow-sm border overflow-hidden">
-    <!-- Page Size Selector -->
-    <div class="flex items-center justify-between px-4 py-3 bg-gray-50 border-b">
+    <div
+      class="flex items-center justify-between px-4 py-3 bg-gray-50 border-b"
+    >
       <div class="flex items-center gap-2">
         <label class="text-sm text-gray-600">Tampilkan</label>
         <select
@@ -33,7 +32,8 @@
         <span class="text-sm text-gray-600">data</span>
       </div>
       <div class="text-sm text-gray-600">
-        Total: <span class="font-semibold">{{ filteredData.length }}</span> pegawai
+        Total:
+        <span class="font-semibold">{{ filteredData.length }}</span> pegawai
       </div>
     </div>
 
@@ -43,7 +43,9 @@
           <tr>
             <th class="px-4 py-3 text-center text-xs font-semibold">No</th>
             <th class="px-4 py-3 text-center text-xs font-semibold">Nama</th>
-            <th class="px-4 py-3 text-center text-xs font-semibold">No Induk</th>
+            <th class="px-4 py-3 text-center text-xs font-semibold">
+              No Induk
+            </th>
             <th class="px-4 py-3 text-center text-xs font-semibold">Email</th>
             <th class="px-4 py-3 text-center text-xs font-semibold">Role</th>
             <th class="px-4 py-3 text-center text-xs font-semibold">Aksi</th>
@@ -67,7 +69,8 @@
                 :class="{
                   'bg-blue-600': item.role === 'admin',
                   'bg-green-600': item.role === 'guru',
-                  'bg-gray-500': item.role !== 'admin' && item.role !== 'guru',
+                  'bg-red-400': item.role === 'ob',
+                  'bg-gray-500': item.role === 'satpam',
                 }"
               >
                 {{ item.role }}
@@ -112,6 +115,7 @@ import type { User } from "~/types/main.type";
 const props = defineProps<{
   data: User[];
   search: string;
+  role: string;
 }>();
 
 const emit = defineEmits(["refresh"]);
@@ -151,16 +155,24 @@ function handleUserDeleted() {
 const filteredData = computed(() => {
   if (!props.data) return [];
   const keyword = props.search?.toLowerCase() || "";
-  return props.data.filter(
-    (item) =>
+  const roleFilter = props.role?.toLowerCase() || "";
+
+  return props.data.filter((item) => {
+    const matchesSearch =
       item.name.toLowerCase().includes(keyword) ||
       item.no_induk.toLowerCase().includes(keyword) ||
-      item.email.toLowerCase().includes(keyword)
-  );
+      item.email.toLowerCase().includes(keyword);
+
+    const matchesRole = roleFilter
+      ? item.role.toLowerCase() === roleFilter
+      : true;
+
+    return matchesSearch && matchesRole;
+  });
 });
 
 const totalPages = computed(() =>
-  Math.ceil(filteredData.value.length / itemsPerPage.value)
+  Math.ceil(filteredData.value.length / itemsPerPage.value),
 );
 
 const paginatedData = computed(() => {
@@ -171,7 +183,7 @@ const paginatedData = computed(() => {
 const visiblePages = computed(() => {
   let startPage = Math.max(
     1,
-    currentPage.value - Math.floor(maxVisiblePages / 2)
+    currentPage.value - Math.floor(maxVisiblePages / 2),
   );
   let endPage = startPage + maxVisiblePages - 1;
 
@@ -192,12 +204,12 @@ function goToPage(page: number) {
   currentPage.value = page;
 }
 
-// Reset to page 1 when search or items per page changes
+// Reset to page 1 when search, role, or items per page changes
 watch(
-  () => props.search,
+  () => [props.search, props.role],
   () => {
     currentPage.value = 1;
-  }
+  },
 );
 
 watch(itemsPerPage, () => {

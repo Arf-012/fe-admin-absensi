@@ -6,6 +6,7 @@
       <SearchFilter
         v-model:tanggal="tanggal"
         v-model:search="searchQuery"
+        v-model:role="selectedRole"
         @addUser="showAddUserModal = true"
       />
 
@@ -20,11 +21,9 @@
         @close="showModalExport = false"
       />
 
-      <!-- Card Section -->
       <div
         class="flex flex-wrap md:flex-nowrap flex-row justify-between items-center gap-2 w-full"
       >
-        <!-- Total Pegawai Card -->
         <UsersCard
           v-if="userCount"
           text="Total Pegawai"
@@ -100,8 +99,12 @@
         v-if="attendance.length > 0"
         :data="attendance"
         :search="searchQuery"
+        :role="selectedRole"
       />
-      <div v-else-if="attendance.length === 0 && !isLoading" class="rounded-2xl p-5">
+      <div
+        v-else-if="attendance.length === 0 && !isLoading"
+        class="rounded-2xl p-5"
+      >
         <div class="text-center text-primary-dark text-5xl">
           <Icon name="lucide-calendar" />
           <p class="text-gray-500 text-lg font-medium">
@@ -129,6 +132,7 @@ const { attendance, fetchAttendance, CountAllUser } = useAttendance();
 
 const tanggal = ref(new Date().toISOString().substring(0, 10));
 const searchQuery = ref("");
+const selectedRole = ref("");
 const showAddUserModal = ref(false);
 const showModalExport = ref(false);
 const isLoading = ref(false);

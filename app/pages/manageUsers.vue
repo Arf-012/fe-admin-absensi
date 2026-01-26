@@ -6,6 +6,7 @@
       <SearchFilter
         v-model:tanggal="tanggal"
         v-model:search="searchQuery"
+        v-model:role="selectedRole"
         @addUser="showAddUserModal = true"
       />
 
@@ -20,11 +21,9 @@
         @close="showModalExport = false"
       />
 
-      <!-- Card Section -->
       <div
         class="flex flex-wrap md:flex-nowrap flex-row justify-between items-center gap-2 w-full"
       >
-        <!-- Total Pegawai Card -->
         <UsersCard
           v-if="userCount"
           text="Total Pegawai"
@@ -95,11 +94,11 @@
         />
       </div>
 
-      <!-- Users Table -->
       <UsersTable
         v-if="users.length > 0"
         :data="users"
         :search="searchQuery"
+        :role="selectedRole"
         @refresh="loadData"
       />
       <div v-else-if="users.length === 0 && !isLoading" class="rounded-2xl p-5">
@@ -131,6 +130,7 @@ const { fetchAllUsers, updateUser, deleteUser } = useUsers();
 
 const tanggal = ref(new Date().toISOString().substring(0, 10));
 const searchQuery = ref("");
+const selectedRole = ref("");
 const showAddUserModal = ref(false);
 const showModalExport = ref(false);
 const isLoading = ref(false);

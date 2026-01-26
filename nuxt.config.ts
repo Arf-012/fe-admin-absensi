@@ -8,7 +8,7 @@ export default defineNuxtConfig({
   modules: ["@nuxt/icon"],
   icon: {
     serverBundle: {
-      collections: ["lucide"], // <!--- this
+      collections: ["lucide"],
     },
   },
   nitro: {

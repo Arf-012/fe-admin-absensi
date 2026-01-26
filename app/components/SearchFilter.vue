@@ -17,6 +17,19 @@
         </div>
       </div>
       <div class="sm:w-48">
+        <select
+          v-model="role"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white"
+          @change="emitRole"
+        >
+          <option value="">Semua Role</option>
+          <option value="admin">Admin</option>
+          <option value="guru">Guru</option>
+          <option value="satpam">Satpam</option>
+          <option value="ob">OB</option>
+        </select>
+      </div>
+      <div class="sm:w-48">
         <input
           id="tanggal"
           v-model="tanggal"
@@ -42,12 +55,19 @@
 const props = defineProps<{
   tanggal: string;
   search: string;
+  role: string;
 }>();
 
-const emit = defineEmits(["update:tanggal", "update:search", "addUser"]);
+const emit = defineEmits([
+  "update:tanggal",
+  "update:search",
+  "update:role",
+  "addUser",
+]);
 
 const tanggal = ref(props.tanggal);
 const search = ref(props.search);
+const role = ref(props.role);
 
 const emitTanggal = () => {
   emit("update:tanggal", tanggal.value);
@@ -56,14 +76,24 @@ const emitTanggal = () => {
 const emitSearch = () => {
   emit("update:search", search.value);
 };
+
+const emitRole = () => {
+  emit("update:role", role.value);
+};
+
 watch(
   () => props.tanggal,
-  (val) => (tanggal.value = val)
+  (val) => (tanggal.value = val),
 );
 
 watch(
   () => props.search,
-  (val) => (search.value = val)
+  (val) => (search.value = val),
+);
+
+watch(
+  () => props.role,
+  (val) => (role.value = val),
 );
 
 watch(tanggal, (val) => {
@@ -72,5 +102,9 @@ watch(tanggal, (val) => {
 
 watch(search, (val) => {
   emit("update:search", val);
+});
+
+watch(role, (val) => {
+  emit("update:role", val);
 });
 </script>

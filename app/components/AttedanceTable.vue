@@ -1,21 +1,20 @@
 <template>
-      <div
-      v-if="showModal"
-      class=" glass-card fixed inset-0 flex items-center justify-center z-50"
-      @click.self="closeModal"
+  <div
+    v-if="showModal"
+    class="glass-card fixed inset-0 flex items-center justify-center z-50"
+    @click.self="closeModal"
+  >
+    <div
+      class="flex max-w-4xl max-h-[90vh] w-auto h-auto bg-white rounded-lg shadow-lg overflow-hidden"
     >
-      <div
-        class="flex max-w-4xl max-h-[90vh] w-auto h-auto bg-white rounded-lg shadow-lg overflow-hidden"
-      >
-
-        <img
-          v-if="selectedPhoto"
-          :src="`${apiUrl}/storage/${selectedPhoto}`"
-          alt="Foto Absensi"
-          class="max-w-full max-h-[90vh] "
-        />
-      </div>
+      <img
+        v-if="selectedPhoto"
+        :src="`${apiUrl}/storage/${selectedPhoto}`"
+        alt="Foto Absensi"
+        class="max-w-full max-h-[90vh]"
+      />
     </div>
+  </div>
   <div class="glass-card rounded-lg shadow-sm border overflow-hidden">
     <div class="overflow-x-auto">
       <table class="w-full">
@@ -68,23 +67,23 @@
             </td>
             <td class="px-4 py-4 text-sm text-center">
               <span
-              class="px-2.5 py-1 rounded-2xl"
-              :class="{
+                class="px-2.5 py-1 rounded-2xl"
+                :class="{
                   'bg-green-600 font-semibold text-white':
-                  item.keterangan_masuk === 'hadir',
+                    item.keterangan_masuk === 'hadir',
                   'bg-primary-red font-semibold':
-                  item.keterangan_masuk === 'tidak hadir',
+                    item.keterangan_masuk === 'tidak hadir',
                   'bg-red-900 font-semibold': item.keterangan_masuk === 'Telat',
                   'bg-yellow-300 font-semibold':
                     item.keterangan_masuk === 'izin',
                   'bg-red-300 font-semibold text-white':
-                  item.keterangan_masuk === 'sakit',
+                    item.keterangan_masuk === 'sakit',
                 }"
               >
-              {{ item.keterangan_masuk }}
-            </span>
-          </td>
-          <td class="px-4 py-4 text-sm text-center">{{ item.keterangan }}</td>
+                {{ item.keterangan_masuk }}
+              </span>
+            </td>
+            <td class="px-4 py-4 text-sm text-center">{{ item.keterangan }}</td>
             <td class="px-4 py-4 text-sm text-center">
               <button
                 v-if="item.photo_masuk"
@@ -120,8 +119,6 @@
       :visiblePages="visiblePages"
       @go-to="goToPage"
     />
-
-
   </div>
 </template>
 
@@ -129,12 +126,12 @@
 import type { Attendance } from "~/types/main.type";
 const apiUrl = useRuntimeConfig().public.apiBase;
 
-
 const props = defineProps<{
   data: Attendance[];
   search: string;
+  role: string;
 }>();
-  
+
 const currentPage = ref(1);
 const itemsPerPage = 10;
 const maxVisiblePages = 5;
@@ -154,15 +151,23 @@ function closeModal() {
 const filteredData = computed(() => {
   if (!props.data) return [];
   const keyword = props.search?.toLowerCase() || "";
-  return props.data.filter(
-    (item) =>
+  const roleFilter = props.role?.toLowerCase() || "";
+
+  return props.data.filter((item) => {
+    const matchesSearch =
       item.user.name.toLowerCase().includes(keyword) ||
-      item.user.no_induk.toLowerCase().includes(keyword)
-  );
+      item.user.no_induk.toLowerCase().includes(keyword);
+
+    const matchesRole = roleFilter
+      ? item.user.role.toLowerCase() === roleFilter
+      : true;
+
+    return matchesSearch && matchesRole;
+  });
 });
 
 const totalPages = computed(() =>
-  Math.ceil(filteredData.value.length / itemsPerPage)
+  Math.ceil(filteredData.value.length / itemsPerPage),
 );
 
 const paginatedData = computed(() => {
@@ -173,7 +178,7 @@ const paginatedData = computed(() => {
 const visiblePages = computed(() => {
   let startPage = Math.max(
     1,
-    currentPage.value - Math.floor(maxVisiblePages / 2)
+    currentPage.value - Math.floor(maxVisiblePages / 2),
   );
   let endPage = startPage + maxVisiblePages - 1;
 
@@ -193,4 +198,12 @@ function goToPage(page: number) {
   if (page < 1 || page > totalPages.value) return;
   currentPage.value = page;
 }
+
+// Reset to page 1 when search or role changes
+watch(
+  () => [props.search, props.role],
+  () => {
+    currentPage.value = 1;
+  },
+);
 </script>
