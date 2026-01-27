@@ -7,6 +7,7 @@
         v-model:tanggal="tanggal"
         v-model:search="searchQuery"
         v-model:role="selectedRole"
+        :show-role-filter="false"
         @addUser="showAddUserModal = true"
       />
 
@@ -22,7 +23,7 @@
       />
 
       <div
-        class="flex flex-wrap md:flex-nowrap flex-row justify-between items-center gap-2 w-full"
+        class="flex flex-wrap md:flex-nowrap flex-row justify-between items-center gap-2 w-full mb-5"
       >
         <UsersCard
           v-if="userCount"
@@ -99,7 +100,6 @@
         v-if="attendance.length > 0"
         :data="attendance"
         :search="searchQuery"
-        :role="selectedRole"
       />
       <div
         v-else-if="attendance.length === 0 && !isLoading"

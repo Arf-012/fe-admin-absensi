@@ -7,6 +7,7 @@
         v-model:tanggal="tanggal"
         v-model:search="searchQuery"
         v-model:role="selectedRole"
+        :show-role-filter="true"
         @addUser="showAddUserModal = true"
       />
 

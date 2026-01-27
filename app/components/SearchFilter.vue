@@ -16,7 +16,7 @@
           />
         </div>
       </div>
-      <div class="sm:w-48">
+      <div class="sm:w-48" v-if="showRoleFilter !== false">
         <select
           v-model="role"
           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white"
@@ -52,11 +52,17 @@
 </template>
 
 <script lang="ts" setup>
-const props = defineProps<{
-  tanggal: string;
-  search: string;
-  role: string;
-}>();
+const props = withDefaults(
+  defineProps<{
+    tanggal: string;
+    search: string;
+    role: string;
+    showRoleFilter?: boolean;
+  }>(),
+  {
+    showRoleFilter: true,
+  },
+);
 
 const emit = defineEmits([
   "update:tanggal",

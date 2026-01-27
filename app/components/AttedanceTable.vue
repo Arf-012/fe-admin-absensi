@@ -16,6 +16,23 @@
     </div>
   </div>
   <div class="glass-card rounded-lg shadow-sm border overflow-hidden">
+    <!-- nah ini anuan tab nya ger, gua kga ngerti coeg ah, sebenarnya ini sama aja gak sih wok  sama filter -->
+    <div class="flex border-b overflow-x-auto">
+      <button
+        v-for="tab in tabs"
+        :key="tab.id"
+        @click="activeTab = tab.id"
+        class="px-6 py-3 cursor-pointer text-sm font-medium transition-colors whitespace-nowrap"
+        :class="[
+          activeTab === tab.id
+            ? 'text-blue-600 border-b-2 border-blue-600 bg-blue-50'
+            : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50',
+        ]"
+      >
+        {{ tab.label }}
+      </button>
+    </div>
+
     <div class="overflow-x-auto">
       <table class="w-full">
         <thead class="bg-gray-300">
@@ -112,7 +129,6 @@
       </table>
     </div>
 
-    <!-- Pagination -->
     <Pagination
       :page="currentPage"
       :totalPages="totalPages"
@@ -129,7 +145,6 @@ const apiUrl = useRuntimeConfig().public.apiBase;
 const props = defineProps<{
   data: Attendance[];
   search: string;
-  role: string;
 }>();
 
 const currentPage = ref(1);
@@ -138,6 +153,13 @@ const maxVisiblePages = 5;
 
 const showModal = ref(false);
 const selectedPhoto = ref<string | null>(null);
+
+const activeTab = ref("guru");
+const tabs = [
+  { id: "guru", label: "Guru" },
+  { id: "satpam", label: "Satpam" },
+  { id: "ob", label: "OB" },
+];
 
 function openModal(photo: string) {
   selectedPhoto.value = photo;
@@ -151,16 +173,14 @@ function closeModal() {
 const filteredData = computed(() => {
   if (!props.data) return [];
   const keyword = props.search?.toLowerCase() || "";
-  const roleFilter = props.role?.toLowerCase() || "";
+  const roleFilter = activeTab.value.toLowerCase();
 
   return props.data.filter((item) => {
     const matchesSearch =
       item.user.name.toLowerCase().includes(keyword) ||
       item.user.no_induk.toLowerCase().includes(keyword);
 
-    const matchesRole = roleFilter
-      ? item.user.role.toLowerCase() === roleFilter
-      : true;
+    const matchesRole = item.user.role.toLowerCase() === roleFilter;
 
     return matchesSearch && matchesRole;
   });
@@ -199,9 +219,9 @@ function goToPage(page: number) {
   currentPage.value = page;
 }
 
-// Reset to page 1 when search or role changes
+// Reset to page 1 when search or active tab changes
 watch(
-  () => [props.search, props.role],
+  () => [props.search, activeTab.value],
   () => {
     currentPage.value = 1;
   },
