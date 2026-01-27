@@ -22,10 +22,10 @@
         v-for="tab in tabs"
         :key="tab.id"
         @click="activeTab = tab.id"
-        class="px-6 py-3 cursor-pointer text-sm font-medium transition-colors whitespace-nowrap"
+        class="px-6 py-3 cursor-pointer text-lg font-medium transition-colors whitespace-nowrap"
         :class="[
           activeTab === tab.id
-            ? 'text-blue-600 border-b-2 border-blue-600 bg-blue-50'
+            ? 'text-blue-600 border-b-2 border-blue-600 bg-blue-500/10 '
             : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50',
         ]"
       >
@@ -159,6 +159,7 @@ const tabs = [
   { id: "guru", label: "Guru" },
   { id: "satpam", label: "Satpam" },
   { id: "ob", label: "OB" },
+  { id: "tata-usaha", label: "Tata-usaha" },
 ];
 
 function openModal(photo: string) {
