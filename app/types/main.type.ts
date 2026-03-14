@@ -26,8 +26,10 @@ export interface User {
 }
 
 export interface Attendance {
+  id: number;
   user_id: string;
-  tanggal: string;
+  tgl_masuk: string;
+  tgl_pulang: string | null;
   jam_masuk: string | null;
   jam_pulang: string | null;
   keterangan_masuk: string;

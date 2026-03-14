@@ -40,7 +40,12 @@
             <th class="px-4 py-3 text-center text-xs font-semibold">No</th>
             <th class="px-4 py-3 text-center text-xs font-semibold">Nama</th>
             <th class="px-4 py-3 text-center text-xs font-semibold">Email</th>
-            <th class="px-4 py-3 text-center text-xs font-semibold">Tanggal</th>
+            <th class="px-4 py-3 text-center text-xs font-semibold">
+              Tgl Masuk
+            </th>
+            <th class="px-4 py-3 text-center text-xs font-semibold">
+              Tgl Pulang
+            </th>
             <th class="px-4 py-3 text-center text-xs font-semibold">
               Jam Masuk
             </th>
@@ -62,12 +67,13 @@
             <th class="px-4 py-3 text-center text-xs font-semibold">
               Foto Pulang
             </th>
+            <th class="px-4 py-3 text-center text-xs font-semibold">Aksi</th>
           </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
           <tr
             v-for="(item, index) in paginatedData"
-            :key="item.user_id + item.tanggal"
+            :key="item.user_id + item.tgl_masuk"
             class="hover:bg-gray-50 transition-colors"
           >
             <td class="px-4 py-4 text-sm text-center">
@@ -75,7 +81,8 @@
             </td>
             <td class="px-4 py-4 text-sm text-center">{{ item.user.name }}</td>
             <td class="px-4 py-4 text-sm text-center">{{ item.user.email }}</td>
-            <td class="px-4 py-4 text-sm text-center">{{ item.tanggal }}</td>
+            <td class="px-4 py-4 text-sm text-center">{{ item.tgl_masuk }}</td>
+            <td class="px-4 py-4 text-sm text-center">{{ item.tgl_pulang || "-" }}</td>
             <td class="px-4 py-4 text-sm text-center">
               {{ item.jam_masuk || "-" }}
             </td>
@@ -124,6 +131,22 @@
               </button>
               <span v-else>-</span>
             </td>
+            <td class="px-4 py-4 text-sm text-center">
+              <div class="flex flex-col gap-2 justify-center items-center">
+                <button
+                  @click="openEditModal(item)"
+                  class="px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600 w-full"
+                >
+                  Edit
+                </button>
+                <button
+                  @click="confirmDelete(item)"
+                  class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 w-full"
+                >
+                  Hapus
+                </button>
+              </div>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -136,11 +159,23 @@
       @go-to="goToPage"
     />
   </div>
+
+  <ModalEditAttendance
+    :visible="editModalVisible"
+    :attendance="selectedAttendanceToEdit"
+    @close="editModalVisible = false"
+    @saved="handleSaved"
+  />
 </template>
 
 <script lang="ts" setup>
 import type { Attendance } from "~/types/main.type";
+import Swal from "sweetalert2";
+
 const apiUrl = useRuntimeConfig().public.apiBase;
+const { deleteAttendance } = useAttendance();
+
+const emit = defineEmits(["refresh"]);
 
 const props = defineProps<{
   data: Attendance[];
@@ -169,6 +204,49 @@ function openModal(photo: string) {
 function closeModal() {
   showModal.value = false;
   selectedPhoto.value = null;
+}
+
+const editModalVisible = ref(false);
+const selectedAttendanceToEdit = ref<Attendance | null>(null);
+
+function openEditModal(item: Attendance) {
+  selectedAttendanceToEdit.value = item;
+  editModalVisible.value = true;
+}
+
+function handleSaved() {
+  editModalVisible.value = false;
+  emit("refresh");
+}
+
+async function confirmDelete(item: Attendance) {
+  const result = await Swal.fire({
+    title: "Apakah Anda yakin?",
+    text: "Data absensi ini akan dihapus permanen!",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#d33",
+    cancelButtonColor: "#3085d6",
+    confirmButtonText: "Ya, Hapus!",
+    cancelButtonText: "Batal",
+  });
+
+  if (result.isConfirmed) {
+    try {
+      if (!item.id) {
+         throw new Error("ID Absensi tidak ditemukan");
+      }
+      await deleteAttendance(item.id);
+      Swal.fire("Terhapus!", "Data absensi berhasil dihapus.", "success");
+      emit("refresh");
+    } catch (error: any) {
+      Swal.fire({
+        icon: "error",
+        title: "Gagal!",
+        text: error?.response?._data?.message || "Terjadi kesalahan saat menghapus data.",
+      });
+    }
+  }
 }
 
 const filteredData = computed(() => {

@@ -76,11 +76,47 @@ const CountAllUser = async () => {
     }
 }
 
+  const updateAttendance = async (id: number, data: any) => {
+    const token = await getToken();
+    try {
+      const res = await $fetch(`${apiUrl}/api/v1/admin/absensi/${id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "authorization": `Bearer ${token}`
+        },
+        body: data,
+      });
+      return res;
+    } catch (error) {
+      console.error("Error updating attendance:", error);
+      throw error;
+    }
+  };
+
+  const deleteAttendance = async (id: number) => {
+    const token = await getToken();
+    try {
+      const res = await $fetch(`${apiUrl}/api/v1/admin/absensi/${id}`, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          "authorization": `Bearer ${token}`
+        },
+      });
+      return res;
+    } catch (error) {
+      console.error("Error deleting attendance:", error);
+      throw error;
+    }
+  };
 
   return {
     attendance,
     fetchAttendance,
     exportAttendance,
-    CountAllUser
+    CountAllUser,
+    updateAttendance,
+    deleteAttendance
   };
 };  

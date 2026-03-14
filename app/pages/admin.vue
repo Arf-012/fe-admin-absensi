@@ -100,6 +100,7 @@
         v-if="attendance.length > 0"
         :data="attendance"
         :search="searchQuery"
+        @refresh="fetchAttendance(tanggal)"
       />
       <div
         v-else-if="attendance.length === 0 && !isLoading"

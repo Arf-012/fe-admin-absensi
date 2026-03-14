@@ -70,6 +70,36 @@
               />
               guru
             </label>
+            <label class="flex items-center gap-2">
+              <input
+                type="radio"
+                value="satpam"
+                v-model="form.role"
+                required
+                class="accent-primary-dark"
+              />
+              satpam
+            </label>
+            <label class="flex items-center gap-2">
+              <input
+                type="radio"
+                value="ob"
+                v-model="form.role"
+                required
+                class="accent-primary-dark"
+              />
+              ob
+            </label>
+            <label class="flex items-center gap-2">
+              <input
+                type="radio"
+                value="tata-usaha"
+                v-model="form.role"
+                required
+                class="accent-primary-dark"
+              />
+              tata-usaha
+            </label>
           </div>
         </div>
 
@@ -117,7 +147,6 @@ const form = ref({
   role: "",
 });
 
-// Populate form when user prop changes
 watch(
   () => props.user,
   (newUser) => {
@@ -140,7 +169,6 @@ const submitForm = async () => {
   isSubmitting.value = true;
 
   try {
-    // Only send fields that have values
     const dataToUpdate: Record<string, string> = {};
 
     if (form.value.name !== props.user.name) {
@@ -159,7 +187,6 @@ const submitForm = async () => {
       dataToUpdate.role = form.value.role;
     }
 
-    // If nothing changed, just close
     if (Object.keys(dataToUpdate).length === 0) {
       emit("close");
       return;
