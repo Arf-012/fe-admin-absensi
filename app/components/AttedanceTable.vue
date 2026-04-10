@@ -15,6 +15,68 @@
       />
     </div>
   </div>
+
+  <div
+    v-if="showDetailModal"
+    class="glass-card fixed inset-0 flex items-center justify-center z-50"
+    @click.self="closeDetailModal"
+  >
+    <div class="bg-white rounded-lg shadow-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Detail Absensi</h2>
+        <button
+          @click="closeDetailModal"
+          class="text-gray-500 hover:text-gray-700 text-2xl"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div v-if="selectedAttendance?.photo_masuk && selectedAttendance.photo_masuk !== '0'">
+            <h3 class="text-lg font-semibold mb-2 text-gray-700">Foto Masuk</h3>
+            <img
+              :src="`${apiUrl}/storage/${selectedAttendance.photo_masuk}`"
+              alt="Foto Masuk"
+              class="w-full rounded-lg border"
+            />
+          </div>
+
+          <div v-if="selectedAttendance?.photo_izin">
+            <h3 class="text-lg font-semibold mb-2 text-gray-700">Foto Izin</h3>
+            <img
+              :src="`${apiUrl}/storage/${selectedAttendance.photo_izin}`"
+              alt="Foto Izin"
+              class="w-full rounded-lg border"
+            />
+          </div>
+
+          <div v-if="selectedAttendance?.photo_keluar">
+            <h3 class="text-lg font-semibold mb-2 text-gray-700">Foto Keluar</h3>
+            <img
+              :src="`${apiUrl}/storage/${selectedAttendance.photo_keluar}`"
+              alt="Foto Keluar"
+              class="w-full rounded-lg border"
+            />
+          </div>
+
+          <div v-if="selectedAttendance?.ttd">
+            <h3 class="text-lg font-semibold mb-2 text-gray-700">Tanda Tangan</h3>
+            <img
+              :src="selectedAttendance.ttd"
+              alt="Tanda Tangan"
+              class="w-full rounded-lg border"
+            />
+          </div>
+        </div>
+
+        <div v-if="!hasAnyPhotos" class="text-center text-gray-500 py-8">
+          Tidak ada foto atau tanda tangan tersedia
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="glass-card rounded-lg shadow-sm border overflow-hidden">
     <!-- nah ini anuan tab nya ger, gua kga ngerti coeg ah, sebenarnya ini sama aja gak sih wok  sama filter -->
     <div class="flex border-b overflow-x-auto">
@@ -39,33 +101,17 @@
           <tr>
             <th class="px-4 py-3 text-center text-xs font-semibold">No</th>
             <th class="px-4 py-3 text-center text-xs font-semibold">Nama</th>
-            <th class="px-4 py-3 text-center text-xs font-semibold">Email</th>
             <th class="px-4 py-3 text-center text-xs font-semibold">
-              Tgl Masuk
+              Tgl & Jam Masuk
             </th>
             <th class="px-4 py-3 text-center text-xs font-semibold">
-              Tgl Pulang
-            </th>
-            <th class="px-4 py-3 text-center text-xs font-semibold">
-              Jam Masuk
-            </th>
-            <th class="px-4 py-3 text-center text-xs font-semibold">
-              Jam Pulang
+              Tgl & Jam Pulang
             </th>
             <th class="px-4 py-3 text-center text-xs font-semibold">
               Keterangan Masuk
             </th>
             <th class="px-4 py-3 text-center text-xs font-semibold">
               Keterangan
-            </th>
-            <th class="px-4 py-3 text-center text-xs font-semibold">
-              Foto Masuk
-            </th>
-            <th class="px-4 py-3 text-center text-xs font-semibold">
-              Keterangan Pulang
-            </th>
-            <th class="px-4 py-3 text-center text-xs font-semibold">
-              Foto Pulang
             </th>
             <th class="px-4 py-3 text-center text-xs font-semibold">Aksi</th>
           </tr>
@@ -80,14 +126,13 @@
               {{ (currentPage - 1) * itemsPerPage + index + 1 }}
             </td>
             <td class="px-4 py-4 text-sm text-center">{{ item.user.name }}</td>
-            <td class="px-4 py-4 text-sm text-center">{{ item.user.email }}</td>
-            <td class="px-4 py-4 text-sm text-center">{{ item.tgl_masuk }}</td>
-            <td class="px-4 py-4 text-sm text-center">{{ item.tgl_pulang || "-" }}</td>
             <td class="px-4 py-4 text-sm text-center">
-              {{ item.jam_masuk || "-" }}
+              <div>{{ item.tgl_masuk }}</div>
+              <div class="text-gray-500">{{ item.jam_masuk || "-" }}</div>
             </td>
             <td class="px-4 py-4 text-sm text-center">
-              {{ item.jam_pulang || "-" }}
+              <div>{{ item.tgl_pulang || "-" }}</div>
+              <div class="text-gray-500">{{ item.jam_pulang || "-" }}</div>
             </td>
             <td class="px-4 py-4 text-sm text-center">
               <span
@@ -109,30 +154,13 @@
             </td>
             <td class="px-4 py-4 text-sm text-center">{{ item.keterangan }}</td>
             <td class="px-4 py-4 text-sm text-center">
-              <button
-                v-if="item.photo_masuk"
-                class="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600"
-                @click="openModal(item.photo_masuk)"
-              >
-                Lihat Foto
-              </button>
-              <span v-else>-</span>
-            </td>
-            <td class="px-4 py-4 text-sm text-center">
-              {{ item.keterangan_pulang }}
-            </td>
-            <td class="px-4 py-4 text-sm text-center">
-              <button
-                v-if="item.photo_keluar"
-                class="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600"
-                @click="openModal(item.photo_keluar)"
-              >
-                Lihat Foto
-              </button>
-              <span v-else>-</span>
-            </td>
-            <td class="px-4 py-4 text-sm text-center">
               <div class="flex flex-col gap-2 justify-center items-center">
+                <button
+                  @click="openDetailModal(item)"
+                  class="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 w-full"
+                >
+                  Lihat Detail
+                </button>
                 <button
                   @click="openEditModal(item)"
                   class="px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600 w-full"
@@ -169,6 +197,7 @@
 </template>
 
 <script lang="ts" setup>
+import { computed } from "vue";
 import type { Attendance } from "~/types/main.type";
 import Swal from "sweetalert2";
 
@@ -204,6 +233,29 @@ function openModal(photo: string) {
 function closeModal() {
   showModal.value = false;
   selectedPhoto.value = null;
+}
+
+const showDetailModal = ref(false);
+const selectedAttendance = ref<Attendance | null>(null);
+
+const hasAnyPhotos = computed(() => {
+  if (!selectedAttendance.value) return false;
+  const att = selectedAttendance.value;
+  return (
+    (att.photo_masuk && att.photo_masuk !== '0') ||
+    !!att.photo_izin ||
+    !!att.photo_keluar ||
+    !!att.ttd
+  );
+});
+
+function openDetailModal(item: Attendance) {
+  selectedAttendance.value = item;
+  showDetailModal.value = true;
+}
+function closeDetailModal() {
+  showDetailModal.value = false;
+  selectedAttendance.value = null;
 }
 
 const editModalVisible = ref(false);
