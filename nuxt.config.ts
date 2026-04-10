@@ -20,7 +20,7 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      apiBase: "https://api-absensi.smkpluspnb.sch.id",
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || "https://api-absensi-staging.synchronizeteams.com/api",
     },
   },
 });
